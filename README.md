@@ -6,7 +6,7 @@ AI 활용 개발자 박세원의 포트폴리오입니다. 우클링에서 Codex
 
 3인 팀이 관리할 공통 용어표로 범위를 줄인 결정과 컬럼 검토 방식을 바꾼 기록을 공개했습니다. API 계약에서는 잘못된 정렬 조건의 검사 실패와 수정 후 통과를 확인한 사례를 담았습니다. 백엔드 개발과 공식 Instagram 운영, TIL Studio, C++ IRC 서버, C 기반 셸과 CJ올리브네트웍스 인턴 경험도 소개합니다.
 
-[우클링 개발과 운영](https://dawnteastudio.github.io/portfolio/#ucling-project) | [설계 탐색기](https://ucling-data-model-portal.vercel.app/)
+[우클링 개발과 운영](https://dawnteastudio.github.io/portfolio/#ucling-project) | [우클링 전체 ERD](https://ucling-data-model-portal.vercel.app/erd)
 
 [용어표 범위 결정](https://ucling-data-model-portal.vercel.app/documents/erd-confirmation-log?version=v0.7.0) | [컬럼 검토 방식 결정](https://ucling-data-model-portal.vercel.app/documents/erd-physical-column-log?version=v0.7.0)
 
