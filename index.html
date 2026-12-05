@@ -62,6 +62,7 @@
             <header class="project-header">
               <p class="project-meta">2026.06부터 / SW마에스트로 3인 팀 / 데이터 모델 설계, 백엔드 개발, 참가자 모집</p>
               <h3 id="ucling-title">우클링</h3>
+              <p class="project-meta"><strong><time datetime="2026-12-04">2026년 12월 4일</time>, AI·SW마에스트로 제17기 창업 집중형 프로그램 데모데이 우수팀 선정</strong></p>
               <p class="project-lead">
                 "하루연애"는 참가자가 팀을 이뤄 공방 수업을 듣고, 수업이 끝나면 마음에 든 사람에게 호감을 표시하는 서비스입니다.
                 팀은 유료 프로그램을 두 차례 시험한 뒤 11월 11일 정식 서비스를 열었습니다.
@@ -85,11 +86,14 @@
                 <h4>운영 서비스와 확장 플랫폼의 백엔드</h4>
                 <p>팀은 하루연애를 먼저 출시해 고객 반응을 확인하는 동안, 공방이 직접 수업을 개설하는 확장 플랫폼을 함께 개발했습니다. 저는 하루연애의 신청, 결제, 팀 배정 API를 구현했습니다. 확장 플랫폼에서는 회원, 수강, 결제를 독립 서비스로 나누고 각 서비스가 쓸 데이터와 API를 설계했습니다.</p>
                 <ul class="project-points">
+                  <li><strong>하루연애 잔여석.</strong> 참가자가 신청 전에 자리를 확인할 수 있도록 공개 일정과 잔여석을 조회하는 API를 만들었습니다. 전체 정원과 성별 정원을 함께 확인하고, 정원이 찼거나 시작까지 세 시간 이내인 일정은 마감으로 표시했습니다.</li>
+                  <li><strong>하루연애 신청 저장.</strong> 같은 회원을 두 번 잠그거나 프로필을 다시 읽는 작업을 없애고 약관 동의 4건을 한 번에 저장했습니다. PostgreSQL 통합 테스트에서 추천인 없이 수업 하나를 처음 신청하는 경우, 저장에 필요한 SQL이 22회에서 12회로 줄었습니다.</li>
                   <li><strong>회원가입.</strong> 확장 플랫폼에서 프로필 생성이 중단돼도 기존 회원 ID와 최초 약관 동의를 보존해 가입을 이어가도록 했습니다.</li>
                   <li><strong>수강 신청.</strong> 정원을 먼저 확보한 뒤 신청을 확정합니다. 응답이 끊겨 같은 요청이 다시 오면 기존 결과를 반환하고, 취소가 확인됐을 때만 정원을 한 번 복구합니다.</li>
                   <li><strong>관리자 홈.</strong> 추천 수업과 시즌 수업을 한 트랜잭션으로 저장합니다. 두 운영자가 동시에 수정하면 편집 버전을 대조해 먼저 저장한 내용을 보호합니다.</li>
                 </ul>
                 <div class="project-links">
+                  <a href="https://ucling.co.kr/matching/">하루연애 공개 일정</a>
                   <a href="https://github.com/ucling/ucling-member/pull/67">회원가입 PR</a>
                   <a href="https://github.com/ucling/ucling-learning/pull/245">수강 신청 PR</a>
                   <a href="https://github.com/ucling/ucling-learning/pull/302">관리자 홈 PR</a>
@@ -125,6 +129,7 @@
                 <p>
                   관리자 조회에서 ID 형식 오류는 400, 0과 음수는 422로 구분하는 계약을 정하고 검증 코드에 반영했습니다.
                 </p>
+                <p>확장 플랫폼의 모집 상세에는 마감된 모집의 안내도 남겨야 했습니다. 공개 여부와 프로그램 유형을 함께 확인하는 조회 API를 개발하고, 앱에서 모집 목록과 상세를 오가는 과정까지 개발 서버에서 검증했습니다.</p>
                 <p>
                   검증 코드가 오류를 실제로 잡는지도 확인했습니다.
                   <code>id DESC</code>만 있는 명세에서 검사 실패를 확인한 뒤, 커서 기준인 <code>created_at DESC, id DESC</code>로 맞추고 검사 통과를 확인했습니다.
@@ -133,6 +138,7 @@
                 <div class="project-links">
                   <a href="https://github.com/ucling/ucling-docs/pull/265">ID 검증 계약</a>
                   <a href="https://github.com/ucling/ucling-docs/pull/267">정렬과 커서 계약</a>
+                  <a href="https://github.com/ucling/ucling-learning/pull/321">모집 상세 API</a>
                   <a href="https://dev.ucling.kr/api-docs/">Swagger</a>
                 </div>
                 <p class="project-source-note">109개는 2026.11.16 명세의 규모입니다. 팀 저장소와 Swagger 열람에는 팀 권한과 인증이 필요합니다.</p>
@@ -148,7 +154,11 @@
                 학습 노트와 GitHub 목차를 함께 발행하기 위해 만든 웹 편집기입니다. macOS 메뉴바에서도 열 수 있습니다.
                 OpenAI와 Gemini의 웹 검색으로 초안을 만들고 응답 형식을 검사한 뒤, 검토한 글과 목차를 하나의 커밋으로 발행합니다.
               </p>
-              <div class="project-links"><a href="https://github.com/DawnteaStudio/til-studio">TIL Studio 소스 코드</a></div>
+              <p>수정하던 글이 미리보기에서 이전 내용으로 돌아가는 문제를 고쳤습니다. 새로고침 뒤 복구한 초안과 미리보기가 같은 내용을 보여주는지 브라우저 테스트로 확인합니다.</p>
+              <div class="project-links">
+                <a href="https://github.com/DawnteaStudio/til-studio">TIL Studio 소스 코드</a>
+                <a href="https://github.com/DawnteaStudio/til-studio/commit/7ef0185b39013e2285d95248a81b2208db6c73fd">초안 복구와 미리보기 수정</a>
+              </div>
             </article>
             <article class="project-card" aria-labelledby="irc-project-title">
               <p class="project-meta">2025.01~02 / 42서울 팀 프로젝트 / C++</p>
