@@ -12,7 +12,7 @@
 
 공방이 직접 수업을 개설하는 확장 플랫폼에서는 데이터 모델과 백엔드를 맡았습니다. 이 사이트에서 팀의 공통 용어표와 ERD를 만든 과정, API 검증에서 잘못된 정렬 조건을 찾아 수정한 사례를 볼 수 있습니다.
 
-[우클링 개발과 운영](https://dawnteastudio.github.io/portfolio/#ucling-project) | [우클링 전체 ERD](https://ucling-data-model-portal.vercel.app/erd)
+[우클링 개발과 운영](https://dawnteastudio.github.io/portfolio/#ucling-project) | [수상 기록](https://dawnteastudio.github.io/portfolio/#awards-section) | [우클링 전체 ERD](https://ucling-data-model-portal.vercel.app/erd)
 
 [용어표 범위 결정](https://ucling-data-model-portal.vercel.app/documents/erd-confirmation-log?version=v0.7.0) | [컬럼 검토 방식 결정](https://ucling-data-model-portal.vercel.app/documents/erd-physical-column-log?version=v0.7.0)
 
